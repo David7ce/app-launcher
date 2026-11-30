@@ -177,6 +177,12 @@ BIN_OVERRIDES: dict[str, dict[str, str]] = {
     # entry, so it could never resolve and never appeared in the list. It's
     # distributed as llama-cli.exe since the pre-b3516 "main.exe" rename.
     "llama-cpp": {"windows": "llama-cli.exe"},
+    # Same trap: the Linux bin is "codex-bin" (AUR), a hyphenated package id
+    # that the heuristic rejects, so the slot was "" and the tile was looked up
+    # by Start Menu name. Codex is a terminal CLI installed by winget with no
+    # shortcut, so it never resolved and never appeared. The winget package
+    # (OpenAI.Codex) ships codex.exe on PATH.
+    "codex": {"windows": "codex.exe"},
 }
 
 

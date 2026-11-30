@@ -69,6 +69,13 @@ class GuessBins(unittest.TestCase):
         out = bc.build_bin({"windows_winget": "x"}, "code", "visual-studio-code")
         self.assertEqual(out["windows"], "Code.exe")
 
+    def test_codex_resolves_its_windows_exe_instead_of_an_empty_slot(self):
+        # "codex-bin" is a package id, so the heuristic falls back to ""; the
+        # override is what makes the tile launch the real CLI.
+        self.assertEqual(bc.guess_windows_bin({"windows_winget": "x"}, "codex-bin"), "")
+        out = bc.build_bin({"windows_winget": "x"}, "codex-bin", "codex")
+        self.assertEqual(out["windows"], "codex.exe")
+
 
 class DedupeKey(unittest.TestCase):
     def test_entries_found_by_name_are_never_duplicates_of_each_other(self):

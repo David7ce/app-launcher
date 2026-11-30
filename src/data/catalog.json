@@ -92,7 +92,7 @@
     "category": "Development",
     "bin": {
       "linux": "codex-bin",
-      "windows": "",
+      "windows": "codex.exe",
       "macos": "Codex"
     },
     "icon": "codex.png",
